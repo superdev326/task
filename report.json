@@ -1,0 +1,167 @@
+{
+  "repository": {
+    "name": "xxHash",
+    "owner": "Cyan4973",
+    "url": "",
+    "commit_ref": "",
+    "commit_hash": "",
+    "primary_language": "C",
+    "license": "BSD-2-Clause"
+  },
+  "metadata": {
+    "age_years": 10.0,
+    "last_activity_days": 0,
+    "activity_level": "high",
+    "community_engagement": "high",
+    "is_maintained": true,
+    "stars": 0,
+    "forks": 0,
+    "open_issues": 0
+  },
+  "documentation": {
+    "has_readme": true,
+    "readme_language": "english",
+    "documentation_quality": "good",
+    "has_contributing_guide": false,
+    "has_changelog": true,
+    "has_license_file": true
+  },
+  "build_system": {
+    "primary": "make",
+    "additional": [
+      "cmake"
+    ],
+    "configuration_quality": "good",
+    "has_lockfile": false
+  },
+  "testing": {
+    "has_tests": true,
+    "test_frameworks": [
+      "c_test"
+    ],
+    "test_types": {
+      "unit": true,
+      "unit_run_cmd": "make test",
+      "integration": false,
+      "integration_run_cmd": "",
+      "e2e": false,
+      "e2e_run_cmd": "",
+      "performance": true
+    },
+    "requirements": {
+      "external_datasets": false,
+      "external_services": [],
+      "environment_variables_required": [],
+      "secrets_required": [],
+      "gpu_required": false,
+      "hardware_specific": false
+    },
+    "coverage": {
+      "has_coverage_config": false,
+      "estimated_coverage": "medium"
+    }
+  },
+  "ci_cd": {
+    "systems": [],
+    "runs_tests": false,
+    "test_platforms": [],
+    "language_versions": [],
+    "has_deployment": false,
+    "deployment_targets": []
+  },
+  "classification": {
+    "primary_type": "library",
+    "subtype": "performance_critical",
+    "domain_complexity": "low",
+    "confidence": 0.9
+  },
+  "development": {
+    "docker_required": false,
+    "docker_required_for_tests": false,
+    "language_version_constraints": "C89 compatible",
+    "setup_complexity": "simple"
+  },
+  "metrics": {
+    "size_kb": 57101,
+    "size_category": "medium",
+    "file_count": 69,
+    "source_lines": 56198,
+    "tests_lines": 903,
+    "bash_lines": 74,
+    "docs_lines": 782,
+    "complexity_score": 3.0,
+    "primary_code_lizard_summary": {
+      "analysis_success": true,
+      "total_nloc": 53758,
+      "avg_nloc": 14.5,
+      "avg_ccn": 3.0,
+      "avg_token": 105.9,
+      "function_count": 471,
+      "warning_count": 8,
+      "function_ratio": 0.02,
+      "nloc_ratio": 0.12,
+      "total_file_ccn": 1405.8,
+      "ccn_percentile_50": 2.0,
+      "ccn_percentile_75": 3.0,
+      "ccn_percentile_95": 11.0,
+      "top_complex_files": [
+        "workdir/repo/xxhash.h",
+        "workdir/repo/cli/xxhsum.c",
+        "workdir/repo/tests/collisions/main.c"
+      ]
+    },
+    "test_code_lizard_summary": {
+      "analysis_success": false,
+      "total_nloc": 0,
+      "avg_nloc": 0.0,
+      "avg_ccn": 0.0,
+      "avg_token": 0.0,
+      "function_count": 0,
+      "warning_count": 0,
+      "function_ratio": 0.0,
+      "nloc_ratio": 0.0,
+      "total_file_ccn": 0.0,
+      "ccn_percentile_50": 0.0,
+      "ccn_percentile_75": 0.0,
+      "ccn_percentile_95": 0.0,
+      "top_complex_files": []
+    }
+  },
+  "ai_analysis": {
+    "is_ai_related": false,
+    "ai_frameworks": [],
+    "ai_domains": [],
+    "has_pretrained_models": false,
+    "model_formats": []
+  },
+  "structure": {
+    "source_code_dirs": [
+      "src",
+      "cli"
+    ],
+    "tests_dirs": [
+      "tests",
+      "tests/bench",
+      "tests/collisions"
+    ],
+    "ci_cd_dirs": [],
+    "main_ci_cd_files": [],
+    "build_system_files": [
+      "Makefile",
+      "build/cmake/CMakeLists.txt"
+    ],
+    "dependencies_files": [],
+    "dependencies_lock_files": [],
+    "config_dirs": [
+      "build"
+    ],
+    "readme_file": "README.md"
+  },
+  "summary": {
+    "evaluation_score": 8.5,
+    "containerization_feasibility": "high",
+    "migration_complexity": "low",
+    "recommended_action": "migrate",
+    "notes": "xxHash is a well-maintained, high-performance hashing library with clear documentation and simple build requirements. \nThe codebase is moderately sized but well-structured, with good test coverage and benchmarking suite.\n\nContainerization advantages:\n- Simple build system with Make and CMake support\n- No external dependencies beyond standard C library\n- Comprehensive test suite that can run in container\n- Performance tests available for validation\n- Good documentation and examples\n\nContainerization considerations:\n- Need to ensure container includes necessary build tools (gcc/clang, make)\n- Consider multi-stage build to minimize final image size\n- Include benchmarking tools in separate test/benchmark container\n- Document performance characteristics in containerized environment\n\nRecommended containerization approach:\n1. Create base development image with build tools\n2. Use multi-stage build for production image\n3. Separate test/benchmark container for validation\n4. Provide both static and shared library options\n5. Document performance impact and considerations"
+  }
+}

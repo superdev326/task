@@ -1,0 +1,14 @@
+language: c
+target_language: rust
+owner: Cyan4973
+name: xxHash
+tag: v0.8.3
+repo_url: https://github.com/Cyan4973/xxHash
+original_run_tests_cmd: make clean test-all
+migrated_run_tests_cmd: cargo test --tests --no-fail-fast
+migrated_tests_dir: tests
+interfaces_dir: src
+agent_hints:
+  - "You must respect interfaces and signatures"
+  - "You must generate test for each file"
+  - "Our goal is 100% test coverage"

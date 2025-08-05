@@ -1,0 +1,24 @@
+[package]
+name = "xxhash-rust"
+version = "0.1.0"
+edition = "2021"
+authors = ["Yann Collet", "Rust Migration"]
+description = "Extremely Fast Hash algorithm - Rust implementation"
+license = "BSD-2-Clause"
+repository = "https://github.com/Cyan4973/xxHash"
+keywords = ["hash", "xxhash", "fast", "non-cryptographic"]
+categories = ["algorithms", "data-structures"]
+
+[dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[lib]
+name = "xxhash"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[[bin]]
+name = "xxhsum"
+path = "src/main.rs"
